@@ -1,5 +1,5 @@
 /* =========================================================
-   DATA DEFAULT (Tampil sebelum admin menyimpan ke Supabase)
+   DATA DEFAULT (Ronanda & Niken)
    ========================================================= */
 const DEFAULT_DATA = {
   nama_pria_pendek: 'Ronanda',
@@ -21,7 +21,7 @@ const DEFAULT_DATA = {
 
   akad_waktu: 'Jumat, 08 Januari 2027 | Pukul 08.00 WIB',
   resepsi_waktu: 'Jumat, 08 Januari 2027 | Pukul 10.00 WIB - Selesai',
-  alamat_acara: 'Kp. Pasir Haur, Des. Malingping Utara, Kec. Malingping, Kab. Lebak, Banten',
+  alamat_acara: 'Kp. Pasir Haur, RT/RW 002/001, Des. Malingping Utara, Kec. Malingping, Kab. Lebak, Banten',
   maps_link: 'https://maps.google.com/?q=Malingping+Utara+Lebak+Banten',
 
   story_teks: 'Berawal dari pertemuan sederhana hingga akhirnya kami sepakat untuk melangkah bersama menuju ikatan suci pernikahan.',
@@ -29,7 +29,10 @@ const DEFAULT_DATA = {
   bank_norek: '1234567890',
   bank_an: 'Ronanda Apriyandi',
 
-  // Media (URL dari Supabase Storage atau file lokal)
+  live_tanggal: 'Jumat, 08 Januari 2027',
+  live_jam: '09.00 WIB - Selesai',
+  live_url: '',
+
   foto_cover: 'cover.jpg',
   foto_countdown: 'countdown.jpg',
   foto_ayat: 'ayat.jpg',
@@ -43,13 +46,11 @@ const DEFAULT_DATA = {
 
 let appData = { ...DEFAULT_DATA };
 
-// Ambil nama tamu dari URL ?to=Nama+Tamu
 function getGuestName() {
   const params = new URLSearchParams(window.location.search);
   return params.get('to') || 'Tamu Undangan';
 }
 
-// Render semua teks, foto, dan musik ke halaman index.html
 function renderInvitation() {
   const setText = (id, val) => {
     const el = document.getElementById(id);
@@ -63,108 +64,221 @@ function renderInvitation() {
     const el = document.getElementById(id);
     if (el && src) el.src = src;
   };
-  const setBg = (id, src) => {
-    const el = document.getElementById(id);
-    if (el && src) el.style.backgroundImage = `url('${src}')`;
-  };
 
-  setText('guest_name', getGuestName());
-  setHTML('c_hero_names', `${appData.nama_pria_pendek}<br>&amp; ${appData.nama_wanita_pendek}`);
+  // Cover & Hero
+  setText('c_nama_tamu', getGuestName());
   setText('c_cover_names', `${appData.nama_pria_pendek} & ${appData.nama_wanita_pendek}`);
+  setHTML('c_hero_names', `${appData.nama_pria_pendek}<br>&amp; ${appData.nama_wanita_pendek}`);
+  setText('c_footer_names', `${appData.nama_pria_pendek} & ${appData.nama_wanita_pendek}`);
   setText('c_tanggal_teks', appData.tanggal_teks);
 
+  const coverEl = document.getElementById('cover');
+  if (coverEl && appData.foto_cover) {
+    coverEl.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url('${appData.foto_cover}')`;
+    coverEl.style.backgroundSize = 'cover';
+    coverEl.style.backgroundPosition = 'center';
+  }
+
+  // Ayat
+  setImg('c_foto_ayat', appData.foto_ayat);
   setText('c_ayat_teks', appData.ayat_teks);
   setText('c_ayat_sumber', appData.ayat_sumber);
 
-  setText('c_pria_lengkap', appData.nama_pria_lengkap);
-  setText('c_pria_ortu', appData.ortu_pria);
-  const igPria = document.getElementById('c_pria_ig');
-  if (igPria) { igPria.href = appData.ig_pria; igPria.textContent = appData.ig_pria_user; }
+  // Mempelai
+  setImg('c_foto_pria', appData.foto_pria);
+  setText('c_nama_pria', appData.nama_pria_lengkap);
+  setText('c_ortu_pria', appData.ortu_pria);
+  const igPria = document.getElementById('c_ig_pria');
+  if (igPria) igPria.href = appData.ig_pria || '#';
+  setText('c_ig_pria_user', appData.ig_pria_user || '@ronanda');
 
-  setText('c_wanita_lengkap', appData.nama_wanita_lengkap);
-  setText('c_wanita_ortu', appData.ortu_wanita);
-  const igWanita = document.getElementById('c_wanita_ig');
-  if (igWanita) { igWanita.href = appData.ig_wanita; igWanita.textContent = appData.ig_wanita_user; }
+  setImg('c_foto_wanita', appData.foto_wanita);
+  setText('c_nama_wanita', appData.nama_wanita_lengkap);
+  setText('c_ortu_wanita', appData.ortu_wanita);
+  const igWanita = document.getElementById('c_ig_wanita');
+  if (igWanita) igWanita.href = appData.ig_wanita || '#';
+  setText('c_ig_wanita_user', appData.ig_wanita_user || '@niken');
 
-  setText('c_akad_waktu', appData.akad_waktu);
-  setText('c_resepsi_waktu', appData.resepsi_waktu);
-  setText('c_alamat_acara', appData.alamat_acara);
-  const mapsEl = document.getElementById('c_maps_link');
-  if (mapsEl) mapsEl.href = appData.maps_link;
+  // Countdown & Penutup
+  setImg('c_foto_countdown', appData.foto_countdown);
+  setImg('c_foto_penutup', appData.foto_penutup);
 
-  setText('c_story_teks', appData.story_teks);
+  // Rundown Acara
+  const rdWrap = document.getElementById('rundown_container');
+  if (rdWrap) {
+    rdWrap.innerHTML = `
+      <div class="event-card">
+        <h2 class="font-script section-title">Akad Nikah</h2>
+        <p class="section-desc">${appData.akad_waktu || ''}</p>
+        <p class="section-desc">${appData.alamat_acara || ''}</p>
+        <a href="${appData.maps_link || '#'}" target="_blank" class="btn-pill btn-gold btn-sm">Lihat Lokasi</a>
+      </div>
+      <div class="event-card" style="margin-top:16px;">
+        <h2 class="font-script section-title">Resepsi / Syukuran</h2>
+        <p class="section-desc">${appData.resepsi_waktu || ''}</p>
+        <p class="section-desc">${appData.alamat_acara || ''}</p>
+        <a href="${appData.maps_link || '#'}" target="_blank" class="btn-pill btn-gold btn-sm">Lihat Lokasi</a>
+      </div>
+    `;
+  }
+
+  // Love Story
+  setImg('c_foto_story', appData.foto_story);
+  const storyWrap = document.getElementById('story_container');
+  if (storyWrap) {
+    storyWrap.innerHTML = `<p class="section-desc">${appData.story_teks || ''}</p>`;
+  }
+
+  // Galeri Foto
+  const galWrap = document.getElementById('galeri_container');
+  if (galWrap && Array.isArray(appData.galeri)) {
+    galWrap.innerHTML = appData.galeri
+      .filter(Boolean)
+      .map((src) => `<div class="photo-rounded" style="margin-bottom:12px;"><img src="${src}" alt="Galeri"></div>`)
+      .join('');
+  }
+
+  // Live Streaming
+  const liveSec = document.getElementById('sec_live');
+  if (liveSec) {
+    if (appData.live_url) {
+      liveSec.style.display = '';
+      setText('c_live_tanggal', appData.live_tanggal);
+      setText('c_live_jam', appData.live_jam);
+      const liveLink = document.getElementById('c_live_url');
+      if (liveLink) {
+        liveLink.href = appData.live_url;
+        liveLink.textContent = 'Tonton Live';
+      }
+    } else {
+      liveSec.style.display = 'none';
+    }
+  }
+
+  // Amplop Digital
   setText('c_bank_nama', appData.bank_nama);
   setText('c_bank_norek', appData.bank_norek);
   setText('c_bank_an', appData.bank_an);
 
-  // Gambar
-  setBg('cover_section', appData.foto_cover);
-  setBg('sec_countdown', appData.foto_countdown);
-  setBg('sec_ayat', appData.foto_ayat);
-  setImg('img_pria', appData.foto_pria);
-  setImg('img_wanita', appData.foto_wanita);
-  setImg('img_story', appData.foto_story);
-  setBg('sec_penutup', appData.foto_penutup);
-
-  // Galeri Foto
-  const galeriWrap = document.getElementById('galeri_container');
-  if (galeriWrap && Array.isArray(appData.galeri)) {
-    galeriWrap.innerHTML = appData.galeri
-      .filter(Boolean)
-      .map((url) => `<img src="${url}" alt="Galeri" class="galeri-item">`)
-      .join('');
-  }
-
   // Musik
   const audio = document.getElementById('bgMusic');
-  if (audio && appData.musik_url) {
+  if (audio && appData.musik_url && audio.getAttribute('src') !== appData.musik_url) {
     audio.src = appData.musik_url;
   }
 }
 
 // Countdown Timer
+let cdTimer;
 function startCountdown() {
+  if (cdTimer) clearInterval(cdTimer);
   const target = new Date(appData.tanggal_iso).getTime();
   const update = () => {
     const now = new Date().getTime();
     const diff = Math.max(0, target - now);
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const m = Math.floor((diff / (1000 * 60)) % 60);
-    const s = Math.floor((diff / 1000) % 60);
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v).padStart(2, '0'); };
-    set('cd_hari', d); set('cd_jam', h); set('cd_menit', m); set('cd_detik', s);
+    const set = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(v).padStart(2, '0');
+    };
+    set('days', Math.floor(diff / (1000 * 60 * 60 * 24)));
+    set('hours', Math.floor((diff / (1000 * 60 * 60)) % 24));
+    set('minutes', Math.floor((diff / (1000 * 60)) % 60));
+    set('seconds', Math.floor((diff / 1000) % 60));
   };
   update();
-  setInterval(update, 1000);
+  cdTimer = setInterval(update, 1000);
 }
 
-// Buka Undangan & Play Musik
-function bukaUndangan() {
-  const cover = document.getElementById('cover_section');
-  const main = document.getElementById('main_content');
-  if (cover) cover.style.display = 'none';
-  if (main) main.style.display = 'block';
+// Event Listener Tombol-Tombol & Form
+document.addEventListener('DOMContentLoaded', async () => {
+  // 1. Tombol Buka Undangan
+  const btnBuka = document.getElementById('btnBuka');
+  const cover = document.getElementById('cover');
   const audio = document.getElementById('bgMusic');
-  if (audio) audio.play().catch(() => {});
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+  const btnMusic = document.getElementById('btnMusic');
 
-function toggleMusic() {
-  const audio = document.getElementById('bgMusic');
-  if (!audio) return;
-  if (audio.paused) audio.play();
-  else audio.pause();
-}
+  if (btnBuka && cover) {
+    btnBuka.addEventListener('click', () => {
+      cover.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      cover.style.opacity = '0';
+      cover.style.transform = 'translateY(-100%)';
+      setTimeout(() => { cover.style.display = 'none'; }, 600);
+      if (audio) audio.play().catch(() => {});
+    });
+  }
 
-function salinRekening() {
-  navigator.clipboard.writeText(appData.bank_norek || '');
-  alert('Nomor rekening berhasil disalin!');
-}
+  // 2. Tombol Musik
+  if (btnMusic && audio) {
+    btnMusic.addEventListener('click', () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+  }
 
-// Load data dari Supabase saat halaman dibuka
-window.addEventListener('DOMContentLoaded', async () => {
-  // 1. Tampilkan cache lokal atau default dulu agar cepat
+  // 3. Tombol Amplop Digital
+  const btnToggleRek = document.getElementById('btnToggleRek');
+  const rekBox = document.getElementById('rekeningBox');
+  if (btnToggleRek && rekBox) {
+    rekBox.style.display = 'none';
+    btnToggleRek.addEventListener('click', () => {
+      rekBox.style.display = rekBox.style.display === 'none' ? 'block' : 'none';
+    });
+  }
+
+  const btnCopyRek = document.getElementById('btnCopyRek');
+  if (btnCopyRek) {
+    btnCopyRek.addEventListener('click', () => {
+      navigator.clipboard.writeText(appData.bank_norek || '');
+      alert('Nomor rekening berhasil disalin!');
+    });
+  }
+
+  // 4. Pilihan Kehadiran RSVP
+  let statusHadir = 'Hadir';
+  const btnHadir = document.getElementById('btnHadir');
+  const btnTidak = document.getElementById('btnTidak');
+  if (btnHadir && btnTidak) {
+    btnHadir.addEventListener('click', () => {
+      statusHadir = 'Hadir';
+      btnHadir.classList.add('active-hadir');
+      btnTidak.classList.remove('active-hadir');
+    });
+    btnTidak.addEventListener('click', () => {
+      statusHadir = 'Tidak Hadir';
+      btnTidak.classList.add('active-hadir');
+      btnHadir.classList.remove('active-hadir');
+    });
+  }
+
+  // 5. Form Ucapan RSVP
+  const rsvpForm = document.getElementById('rsvpForm');
+  const wishList = document.getElementById('wishList');
+  if (rsvpForm && wishList) {
+    const renderWishes = () => {
+      const wishes = JSON.parse(localStorage.getItem('wishes_ronanda_niken') || '[]');
+      wishList.innerHTML = wishes
+        .map((w) => `
+          <div class="wish-item" style="background:#fff;padding:10px;border-radius:8px;margin-top:8px;text-align:left;color:#333;">
+            <strong>${w.nama}</strong> <small style="color:#4a6b8a;">(${w.hadir})</small>
+            <p style="margin:4px 0 0;font-size:13px;">${w.ucapan}</p>
+          </div>
+        `)
+        .join('');
+    };
+    renderWishes();
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('rsvp_nama').value.trim();
+      const ucapan = document.getElementById('rsvp_ucapan').value.trim();
+      if (!nama || !ucapan) return;
+      const wishes = JSON.parse(localStorage.getItem('wishes_ronanda_niken') || '[]');
+      wishes.unshift({ nama, ucapan, hadir: statusHadir });
+      localStorage.setItem('wishes_ronanda_niken', JSON.stringify(wishes));
+      rsvpForm.reset();
+      renderWishes();
+    });
+  }
+
+  // 6. Tampilkan data cache/default dulu, lalu ambil terbaru dari Supabase
   const cached = localStorage.getItem('undangan_ronanda_niken');
   if (cached) {
     try { appData = { ...DEFAULT_DATA, ...JSON.parse(cached) }; } catch {}
@@ -172,7 +286,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   renderInvitation();
   startCountdown();
 
-  // 2. Ambil data terbaru dari Supabase Cloud
   if (typeof loadInvitationFromCloud === 'function') {
     const cloudData = await loadInvitationFromCloud();
     if (cloudData) {
