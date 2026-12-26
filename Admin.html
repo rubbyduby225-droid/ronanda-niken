@@ -3,420 +3,162 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Editor - Ronanda & Niken</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <title>Admin Editor - Ronanda &amp; Niken</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <style>
-    body {
-      background: #dce4ec;
-      padding: 16px 12px 40px;
-    }
-    .admin-topbar {
-      max-width: 480px;
-      margin: 0 auto 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .admin-topbar h2 { font-size: 1.05rem; color: #3f5d7d; }
-    .btn-view {
-      background: #587899;
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 50px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      white-space: nowrap;
-    }
+    body { font-family: system-ui, sans-serif; background: #f2f5f8; color: #222; margin: 0; padding: 16px; }
+    .card { max-width: 560px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    h2 { margin-top: 0; color: #4a6b8a; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 12px; margin-bottom: 4px; }
+    input[type="text"], textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    textarea { min-height: 70px; }
+    input[type="file"] { font-size: 13px; margin-top: 4px; }
+    button { width: 100%; margin-top: 20px; padding: 14px; background: #4a6b8a; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.6; }
+    .status { margin-top: 12px; font-size: 13px; text-align: center; color: #2563eb; }
+    .link-back { display: block; text-align: center; margin-top: 14px; font-size: 13px; color: #4a6b8a; }
   </style>
 </head>
 <body>
+  <div class="card">
+    <h2>Admin Editor (Online)</h2>
+    <form id="adminForm">
+      <label>Nama Panggilan Pria</label>
+      <input type="text" id="nama_pria_pendek">
+      <label>Nama Lengkap Pria</label>
+      <input type="text" id="nama_pria_lengkap">
+      <label>Orang Tua Pria</label>
+      <input type="text" id="ortu_pria">
 
-  <div class="admin-topbar">
-    <h2>Admin Editor Undangan</h2>
-    <a href="index.html" target="_blank" class="btn-view">Lihat Undangan ↗</a>
-  </div>
+      <label>Nama Panggilan Wanita</label>
+      <input type="text" id="nama_wanita_pendek">
+      <label>Nama Lengkap Wanita</label>
+      <input type="text" id="nama_wanita_lengkap">
+      <label>Orang Tua Wanita</label>
+      <input type="text" id="ortu_wanita">
 
-  <div class="editor-box">
-    <p class="editor-note">
-      Semua perubahan otomatis tersimpan di browser dan langsung tampil saat kamu membuka <strong>index.html</strong>.
-    </p>
+      <label>Tanggal Teks (Contoh: 08 . 01 . 2027)</label>
+      <input type="text" id="tanggal_teks">
+      <label>Tanggal Countdown ISO (Contoh: 2027-01-08T09:00:00)</label>
+      <input type="text" id="tanggal_iso">
 
-    <form id="editorForm">
-      <h4>1. Fitur Aktif / Nonaktif</h4>
-      <div class="toggle-row"><span>Ornamen Gunungan</span><input type="checkbox" id="ed_show_gunungan"></div>
-      <div class="toggle-row"><span>Ayat / Quote</span><input type="checkbox" id="ed_show_ayat"></div>
-      <div class="toggle-row"><span>Hitung Mundur</span><input type="checkbox" id="ed_show_countdown"></div>
-      <div class="toggle-row"><span>Rundown Acara</span><input type="checkbox" id="ed_show_rundown"></div>
-      <div class="toggle-row"><span>Love Story</span><input type="checkbox" id="ed_show_story"></div>
-      <div class="toggle-row"><span>Galeri Foto</span><input type="checkbox" id="ed_show_galeri"></div>
-      <div class="toggle-row"><span>Live Streaming</span><input type="checkbox" id="ed_show_live"></div>
-      <div class="toggle-row"><span>Amplop Digital</span><input type="checkbox" id="ed_show_amplop"></div>
-      <div class="toggle-row"><span>RSVP &amp; Ucapan</span><input type="checkbox" id="ed_show_rsvp"></div>
+      <label>Waktu Akad</label>
+      <input type="text" id="akad_waktu">
+      <label>Waktu Resepsi</label>
+      <input type="text" id="resepsi_waktu">
+      <label>Alamat Acara</label>
+      <textarea id="alamat_acara"></textarea>
+      <label>Link Google Maps</label>
+      <input type="text" id="maps_link">
 
-      <h4>2. Rundown / Jadwal Acara</h4>
-      <div id="ed_rundown_list"></div>
-      <button type="button" class="btn-pill btn-gold btn-sm full-w" id="btnAddAcara">+ Tambah Acara Baru</button>
+      <label>Love Story</label>
+      <textarea id="story_teks"></textarea>
 
-      <h4>3. Cover &amp; Foto Utama</h4>
-      <label>Judul Cover</label><input type="text" id="ed_judul_cover">
-      <label>Panggilan Pria</label><input type="text" id="ed_panggilan_pria">
-      <label>Panggilan Wanita</label><input type="text" id="ed_panggilan_wanita">
-      <label>Tanggal Teks (mis: 08 . 01 . 2027)</label><input type="text" id="ed_tanggal_teks">
-      <label>Tanggal Countdown</label><input type="datetime-local" id="ed_tanggal_countdown">
-      <label>Upload Foto Cover</label><input type="file" id="ed_bg_cover_file" accept="image/*">
-      <label>Upload Foto Ayat / Story</label><input type="file" id="ed_foto_ayat_file" accept="image/*">
-      <label>Upload Foto Save The Date</label><input type="file" id="ed_foto_countdown_file" accept="image/*">
-      <label>Upload Foto Penutup</label><input type="file" id="ed_foto_penutup_file" accept="image/*">
+      <label>Nama Bank</label>
+      <input type="text" id="bank_nama">
+      <label>No. Rekening</label>
+      <input type="text" id="bank_norek">
+      <label>Atas Nama</label>
+      <input type="text" id="bank_an">
 
-      <h4>4. Ayat / Quote</h4>
-      <label>Isi Ayat</label><textarea id="ed_ayat_teks" rows="3"></textarea>
-      <label>Sumber</label><input type="text" id="ed_ayat_sumber">
+      <hr style="margin:20px 0; border:none; border-top:1px solid #e2e8f0;">
+      <label>Upload Foto Cover (opsional)</label>
+      <input type="file" id="file_foto_cover" accept="image/*">
+      <label>Upload Foto Pria (opsional)</label>
+      <input type="file" id="file_foto_pria" accept="image/*">
+      <label>Upload Foto Wanita (opsional)</label>
+      <input type="file" id="file_foto_wanita" accept="image/*">
+      <label>Upload Foto Love Story (opsional)</label>
+      <input type="file" id="file_foto_story" accept="image/*">
+      <label>Upload Foto Galeri (bisa pilih banyak)</label>
+      <input type="file" id="file_galeri" accept="image/*" multiple>
+      <label>Upload Musik MP3 (opsional)</label>
+      <input type="file" id="file_musik" accept="audio/*">
 
-      <h4>5. Profil Mempelai</h4>
-      <label>Upload Foto Pria</label><input type="file" id="ed_foto_pria_file" accept="image/*">
-      <label>Nama Lengkap Pria</label><input type="text" id="ed_nama_pria">
-      <label>Orang Tua Pria</label><textarea id="ed_ortu_pria" rows="2"></textarea>
-      <label>Link Instagram Pria</label><input type="url" id="ed_ig_pria">
-      <label>Username IG Pria (mis: @ronanda)</label><input type="text" id="ed_ig_pria_user">
-
-
-      <label>Upload Foto Wanita</label><input type="file" id="ed_foto_wanita_file" accept="image/*">
-      <label>Nama Lengkap Wanita</label><input type="text" id="ed_nama_wanita">
-      <label>Orang Tua Wanita</label><textarea id="ed_ortu_wanita" rows="2"></textarea>
-      <label>Link Instagram Wanita</label><input type="url" id="ed_ig_wanita">
-      <label>Username IG Wanita (mis: @niken)</label><input type="text" id="ed_ig_wanita_user">
-
-
-      <h4>6. Love Story</h4>
-      <div id="ed_story_list"></div>
-      <button type="button" class="btn-pill btn-gold btn-sm full-w" id="btnAddStory">+ Tambah Cerita</button>
-
-      <h4>7. Galeri Foto (Bisa pilih banyak foto sekaligus)</h4>
-      <input type="file" id="ed_galeri_files" accept="image/*" multiple>
-      <button type="button" class="btn-del" id="btnClearGaleri" style="margin-bottom:8px;">Hapus Semua Foto Galeri</button>
-      <div id="ed_galeri_preview" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;"></div>
-
-      <h4>8. Live Streaming</h4>
-      <label>Tanggal Live</label><input type="text" id="ed_live_tanggal">
-      <label>Jam Live</label><input type="text" id="ed_live_jam">
-      <label>Teks Tombol</label><input type="text" id="ed_live_label">
-      <label>Link Live</label><input type="url" id="ed_live_url">
-
-      <h4>9. Amplop Digital</h4>
-      <label>Nama Bank / E-Wallet</label><input type="text" id="ed_bank_nama">
-      <label>Nomor Rekening</label><input type="text" id="ed_bank_norek">
-      <label>Atas Nama</label><input type="text" id="ed_bank_an">
-
-      <h4>10. Musik Latar (Upload MP3)</h4>
-      <label>Upload File Musik (MP3/M4A/OGG)</label>
-      <input type="file" id="ed_music_file" accept="audio/*">
-      <p id="ed_music_status" style="font-size:0.75rem;color:#64748b;margin-top:4px;">Belum ada musik diupload.</p>
-      <button type="button" class="btn-del" id="btnRemoveMusic">Hapus Musik</button>
-
-      <div class="editor-actions">
-        <button type="submit" class="btn-pill full-w">Simpan Perubahan</button>
-        <button type="button" id="btnResetDefault" class="btn-outline full-w">Reset ke Default</button>
-      </div>
+      <button type="submit" id="btnSave">Simpan &amp; Publish ke Semua Tamu</button>
     </form>
+    <div id="statusMsg" class="status"></div>
+    <a href="index.html" class="link-back">Lihat Halaman Undangan &rarr;</a>
   </div>
 
+  <script src="script.js"></script>
   <script>
-    const STORAGE_KEY = 'undangan_ronanda_niken_v1';
-    const MUSIC_DB_NAME = 'undangan_music_db';
-    const MUSIC_STORE = 'audio_store';
-    const MUSIC_KEY = 'bg_music';
+    const TEXT_FIELDS = [
+      'nama_pria_pendek', 'nama_pria_lengkap', 'ortu_pria',
+      'nama_wanita_pendek', 'nama_wanita_lengkap', 'ortu_wanita',
+      'tanggal_teks', 'tanggal_iso',
+      'akad_waktu', 'resepsi_waktu', 'alamat_acara', 'maps_link',
+      'story_teks', 'bank_nama', 'bank_norek', 'bank_an'
+    ];
 
-    const DEFAULT_DATA = {
-      show_gunungan: true, show_ayat: true, show_countdown: true,
-      show_rundown: true, show_story: true, show_galeri: true,
-      show_live: true, show_amplop: true, show_rsvp: true,
-      judul_cover: 'THE WEDDING OF',
-      panggilan_pria: 'Ronanda',
-      panggilan_wanita: 'Niken',
-      tanggal_teks: '08 . 01 . 2027',
-      tanggal_countdown: '2027-01-08T08:00',
-      bg_cover: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
-      foto_ayat: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
-      foto_countdown: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
-      foto_penutup: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
-      ayat_teks: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
-      ayat_sumber: '(Qs. Ar-Rum : 21)',
-      foto_pria: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80',
-      nama_pria: 'Ronanda Apriyandi, S.IP.',
-      ortu_pria: 'Putra Ke-2 dari Bapak Hendi\n& Ibu Heni Hendrawati',
-      ig_pria: 'https://instagram.com',
-      foto_wanita: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80',
-      nama_wanita: 'Niken Deliana Salsa',
-      ortu_wanita: 'Putri Ke-1 dari Bapak Ade Sudirman\n& Ibu Siti Nurhaetunah',
-      ig_wanita: 'https://instagram.com',
-      rundown: [
-        { judul: 'Akad Nikah', tanggal: 'Jumat, 8 Januari 2027', jam: '08.00 - 10.00 WIB', tempat_label: 'KEDIAMAN MEMPELAI', alamat: 'Kp. Pasir Haur, RT/RW 002/001,\nDes. Malingping Utara, Kec. Malingping, Kab. Lebak - Banten', maps: 'https://maps.google.com' },
-        { judul: 'Resepsi', tanggal: 'Jumat, 8 Januari 2027', jam: '10.00 WIB - Selesai', tempat_label: 'KEDIAMAN MEMPELAI', alamat: 'Kp. Pasir Haur, RT/RW 002/001,\nDes. Malingping Utara, Kec. Malingping, Kab. Lebak - Banten', maps: 'https://maps.google.com' }
-      ],
-      stories: [
-        { judul: 'Awal Cerita', isi: 'Berawal dari pertemuan sederhana, kami saling mengenal dan berbagi cerita hingga tumbuh rasa nyaman.' },
-        { judul: 'Lamaran', isi: 'Dengan niat tulus dan restu keluarga, kami melangkah ke tahap yang lebih serius.' },
-        { judul: 'Pernikahan', isi: 'Kini kami menanti hari istimewa untuk dipersatukan dalam ikatan suci pernikahan.' }
-      ],
-      galeri_urls: '',
-      live_tanggal: 'Jumat, 8 Januari 2027',
-      live_jam: '08.00 WIB',
-      live_label: '@ronanda.niken',
-      live_url: 'https://instagram.com',
-      bank_nama: 'Bank BCA',
-      bank_norek: '1234567890',
-      bank_an: 'Ronanda Apriyandi'
-    };
-
-    let appData = loadData();
-    let edRundown = [];
-    let edStories = [];
-    let edGaleriList = [];
-
-    function loadData() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return Object.assign({}, structuredClone(DEFAULT_DATA), JSON.parse(saved));
-      } catch (e) {}
-      return structuredClone(DEFAULT_DATA);
-    }
-
-    function compressImage(file, maxWidth = 900, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            let w = img.width, h = img.height;
-            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+    function fillForm() {
+      TEXT_FIELDS.forEach(k => {
+        const el = document.getElementById(k);
+        if (el) el.value = appData[k] || '';
       });
     }
 
-    function openMusicDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(MUSIC_DB_NAME, 1);
-        req.onupgradeneeded = () => {
-          if (!req.result.objectStoreNames.contains(MUSIC_STORE)) req.result.createObjectStore(MUSIC_STORE);
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function saveMusicBlob(file) {
-      const db = await openMusicDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(MUSIC_STORE, 'readwrite');
-        tx.objectStore(MUSIC_STORE).put({ blob: file, name: file.name }, MUSIC_KEY);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function loadMusicBlob() {
-      const db = await openMusicDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(MUSIC_STORE, 'readonly');
-        const req = tx.objectStore(MUSIC_STORE).get(MUSIC_KEY);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function deleteMusicBlob() {
-      const db = await openMusicDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(MUSIC_STORE, 'readwrite');
-        tx.objectStore(MUSIC_STORE).delete(MUSIC_KEY);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    function renderEdRundown() {
-      const box = document.getElementById('ed_rundown_list');
-      box.innerHTML = '';
-      edRundown.forEach((item, i) => {
-        const div = document.createElement('div');
-        div.className = 'ed-card';
-        div.innerHTML = `
-          <label>Judul Acara #${i + 1}</label><input type="text" value="${item.judul || ''}" data-k="judul">
-          <label>Tanggal</label><input type="text" value="${item.tanggal || ''}" data-k="tanggal">
-          <label>Jam</label><input type="text" value="${item.jam || ''}" data-k="jam">
-          <label>Nama Tempat</label><input type="text" value="${item.tempat_label || ''}" data-k="tempat_label">
-          <label>Alamat</label><textarea rows="2" data-k="alamat">${item.alamat || ''}</textarea>
-          <label>Link Google Maps</label><input type="url" value="${item.maps || ''}" data-k="maps">
-          <button type="button" class="btn-del">Hapus Acara</button>
-        `;
-        div.querySelectorAll('input, textarea').forEach((el) => {
-          el.addEventListener('input', () => { edRundown[i][el.dataset.k] = el.value; });
-        });
-        div.querySelector('.btn-del').addEventListener('click', () => {
-          edRundown.splice(i, 1); renderEdRundown();
-        });
-        box.appendChild(div);
-      });
-    }
-
-    function renderEdStories() {
-      const box = document.getElementById('ed_story_list');
-      box.innerHTML = '';
-      edStories.forEach((item, i) => {
-        const div = document.createElement('div');
-        div.className = 'ed-card';
-        div.innerHTML = `
-          <label>Judul Cerita #${i + 1}</label><input type="text" value="${item.judul || ''}" data-k="judul">
-          <label>Isi Cerita</label><textarea rows="2" data-k="isi">${item.isi || ''}</textarea>
-          <button type="button" class="btn-del">Hapus</button>
-        `;
-        div.querySelectorAll('input, textarea').forEach((el) => {
-          el.addEventListener('input', () => { edStories[i][el.dataset.k] = el.value; });
-        });
-        div.querySelector('.btn-del').addEventListener('click', () => {
-          edStories.splice(i, 1); renderEdStories();
-        });
-        box.appendChild(div);
-      });
-    }
-
-    function renderEdGaleriPreview() {
-      const box = document.getElementById('ed_galeri_preview');
-      box.innerHTML = '';
-      edGaleriList.forEach((src, i) => {
-        const wrap = document.createElement('div');
-        wrap.style.position = 'relative';
-        wrap.innerHTML = `
-          <img src="${src}" style="width:100%;height:70px;object-fit:cover;border-radius:6px;">
-          <button type="button" style="position:absolute;top:2px;right:2px;background:#dc2626;color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;cursor:pointer;">&times;</button>
-        `;
-        wrap.querySelector('button').addEventListener('click', () => {
-          edGaleriList.splice(i, 1); renderEdGaleriPreview();
-        });
-        box.appendChild(wrap);
-      });
-    }
-
-    async function fillEditor() {
-      ['gunungan','ayat','countdown','rundown','story','galeri','live','amplop','rsvp'].forEach((k) => {
-        document.getElementById(`ed_show_${k}`).checked = Boolean(appData[`show_${k}`]);
-      });
-      [
-        'judul_cover','panggilan_pria','panggilan_wanita','tanggal_teks','tanggal_countdown',
-        'ayat_teks','ayat_sumber','nama_pria','ortu_pria','ig_pria',
-        'nama_wanita','ortu_wanita','ig_wanita',
-        'live_tanggal','live_jam','live_label','live_url',
-        'bank_nama','bank_norek','bank_an'
-      ].forEach((k) => {
-        document.getElementById(`ed_${k}`).value = appData[k] || '';
-      });
-
-      edGaleriList = (appData.galeri_urls || '').split(/\n/).map((s) => s.trim()).filter(Boolean);
-      renderEdGaleriPreview();
-      edRundown = structuredClone(appData.rundown || []);
-      edStories = structuredClone(appData.stories || []);
-      renderEdRundown();
-      renderEdStories();
-
-      const savedMusic = await loadMusicBlob();
-      document.getElementById('ed_music_status').textContent =
-        savedMusic ? `Musik aktif: ${savedMusic.name}` : 'Belum ada musik diupload.';
-    }
-
-    document.getElementById('ed_galeri_files').addEventListener('change', async (e) => {
-      for (const file of Array.from(e.target.files || [])) {
-        edGaleriList.push(await compressImage(file, 800, 0.7));
-      }
-      renderEdGaleriPreview();
-      e.target.value = '';
+    window.addEventListener('DOMContentLoaded', async () => {
+      const cloud = await loadInvitationFromCloud();
+      if (cloud) appData = { ...DEFAULT_DATA, ...cloud };
+      fillForm();
     });
 
-    document.getElementById('btnClearGaleri').addEventListener('click', () => {
-      edGaleriList = []; renderEdGaleriPreview();
-    });
-
-    document.getElementById('btnAddAcara').addEventListener('click', () => {
-      edRundown.push({ judul: 'Acara Baru', tanggal: '', jam: '', tempat_label: '', alamat: '', maps: '' });
-      renderEdRundown();
-    });
-
-    document.getElementById('btnAddStory').addEventListener('click', () => {
-      edStories.push({ judul: 'Babak Baru', isi: '' });
-      renderEdStories();
-    });
-
-    document.getElementById('ed_music_file').addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      await saveMusicBlob(file);
-      document.getElementById('ed_music_status').textContent = `Musik aktif: ${file.name}`;
-      alert(`Musik "${file.name}" berhasil disimpan!`);
-    });
-
-    document.getElementById('btnRemoveMusic').addEventListener('click', async () => {
-      await deleteMusicBlob();
-      document.getElementById('ed_music_file').value = '';
-      document.getElementById('ed_music_status').textContent = 'Belum ada musik diupload.';
-      alert('Musik dihapus.');
-    });
-
-    document.getElementById('editorForm').addEventListener('submit', async (e) => {
+    document.getElementById('adminForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      ['gunungan','ayat','countdown','rundown','story','galeri','live','amplop','rsvp'].forEach((k) => {
-        appData[`show_${k}`] = document.getElementById(`ed_show_${k}`).checked;
-      });
-      [
-        'judul_cover','panggilan_pria','panggilan_wanita','tanggal_teks','tanggal_countdown',
-        'ayat_teks','ayat_sumber','nama_pria','ortu_pria','ig_pria',
-        'nama_wanita','ortu_wanita','ig_wanita',
-        'live_tanggal','live_jam','live_label','live_url',
-        'bank_nama','bank_norek','bank_an'
-      ].forEach((k) => {
-        appData[k] = document.getElementById(`ed_${k}`).value;
-      });
-
-      const photoKeys = ['bg_cover','foto_ayat','foto_countdown','foto_penutup','foto_pria','foto_wanita'];
-      for (const k of photoKeys) {
-        const input = document.getElementById(`ed_${k}_file`);
-        if (input && input.files && input.files[0]) {
-          appData[k] = await compressImage(input.files[0], 900, 0.72);
-        }
-      }
-
-      appData.galeri_urls = edGaleriList.join('\n');
-      appData.rundown = edRundown;
-      appData.stories = edStories;
+      const btn = document.getElementById('btnSave');
+      const status = document.getElementById('statusMsg');
+      btn.disabled = true;
+      status.textContent = 'Mengupload & menyimpan ke Supabase...';
 
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-        alert('Perubahan berhasil disimpan! Silakan tekan "Lihat Undangan ↗".');
+        // 1. Ambil semua teks
+        TEXT_FIELDS.forEach(k => {
+          const el = document.getElementById(k);
+          if (el) appData[k] = el.value;
+        });
+
+        // 2. Upload foto satuan jika dipilih
+        const singleFiles = [
+          { input: 'file_foto_cover', key: 'foto_cover' },
+          { input: 'file_foto_pria', key: 'foto_pria' },
+          { input: 'file_foto_wanita', key: 'foto_wanita' },
+          { input: 'file_foto_story', key: 'foto_story' },
+          { input: 'file_musik', key: 'musik_url' }
+        ];
+        for (const item of singleFiles) {
+          const f = document.getElementById(item.input).files[0];
+          if (f) {
+            status.textContent = `Mengupload ${item.key}...`;
+            appData[item.key] = await uploadAssetToCloud(f, item.key);
+          }
+        }
+
+        // 3. Upload galeri jika dipilih
+        const galFiles = document.getElementById('file_galeri').files;
+        if (galFiles.length > 0) {
+          const urls = [];
+          for (let i = 0; i < galFiles.length; i++) {
+            status.textContent = `Mengupload foto galeri ${i + 1}/${galFiles.length}...`;
+            urls.push(await uploadAssetToCloud(galFiles[i], `galeri-${i}`));
+          }
+          appData.galeri = urls;
+        }
+
+        // 4. Simpan ke database Supabase
+        await saveInvitationToCloud(appData);
+        localStorage.setItem('undangan_ronanda_niken', JSON.stringify(appData));
+        status.textContent = 'Berhasil tersimpan & langsung terpublish ke semua tamu!';
+        alert('Berhasil! Semua perubahan sudah online.');
       } catch (err) {
-        alert('Gagal menyimpan: ukuran total foto terlalu besar untuk memori browser.');
+        console.error(err);
+        status.textContent = 'Gagal menyimpan: ' + err.message;
+        alert('Gagal: ' + err.message);
+      } finally {
+        btn.disabled = false;
       }
     });
-
-    document.getElementById('btnResetDefault').addEventListener('click', () => {
-      if (!confirm('Reset semua pengaturan ke bawaan?')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      appData = structuredClone(DEFAULT_DATA);
-      fillEditor();
-    });
-
-    fillEditor();
   </script>
 </body>
 </html>
