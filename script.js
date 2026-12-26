@@ -283,7 +283,24 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (cached) {
     try { appData = { ...DEFAULT_DATA, ...JSON.parse(cached) }; } catch {}
   }
-  renderInvitation();
+  renderInvitation(
+     // Aktif / Nonaktifkan (ON/OFF) 9 Bagian sesuai admin.html
+const toggleSec = (id, key) => {
+  const el = document.getElementById(id);
+  if (el) el.style.display = appData[key] === false ? 'none' : '';
+};
+
+toggleSec('sec_gunungan', 'show_gunungan');
+toggleSec('sec_ayat', 'show_ayat');
+toggleSec('sec_countdown', 'show_countdown');
+toggleSec('sec_rundown', 'show_rundown');
+toggleSec('sec_story', 'show_story');
+toggleSec('sec_galeri', 'show_galeri');
+toggleSec('sec_live', 'show_live');
+toggleSec('sec_amplop', 'show_amplop');
+toggleSec('sec_rsvp', 'show_rsvp');
+
+  );
   startCountdown();
 
   if (typeof loadInvitationFromCloud === 'function') {
