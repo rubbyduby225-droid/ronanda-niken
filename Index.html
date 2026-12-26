@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Wedding of Ronanda & Niken</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- 1. COVER PEMBUKA -->
+    <div id="cover" class="cover">
+      <div class="cover-content">
+        <p class="eyebrow" id="c_judul_cover">THE WEDDING OF</p>
+        <h1 class="font-serif cover-names" id="c_cover_names">Ronanda &amp; Niken</h1>
+        <p class="cover-to">Kepada Bapak/Ibu/Saudara/i</p>
+        <p class="cover-guest" id="c_nama_tamu">Tamu Undangan</p>
+        <button class="btn-pill" id="btnBuka">BUKA UNDANGAN</button>
+      </div>
+    </div>
+
+        <!-- 2. ORNAMEN GUNUNGAN -->
+    <div class="gunungan-wrap" id="sec_gunungan">
+      <img src="gunungan.png" alt="Gunungan Wayang" class="gunungan-img anim-sway-slow">
+    </div>
+
+
+       <!-- 3. HERO SCALLOPED FRAME (FULL LAYER ORNAMEN) -->
+    <section class="hero-section" id="hero_section">
+      <!-- Lapisan 1: Background taman kabut dusty blue & pohon emas -->
+      <img src="bg-hero-taman.png" alt="" class="hero-bg-layer">
+
+      <!-- Lapisan 2: Pohon cemara / pagar taman belakang air mancur -->
+      <img src="ornamen-bunga-samping.png" alt="" class="orn orn-side-bottom">
+
+      <!-- Lapisan 3: Bingkai Scalloped Arch di tengah -->
+      <div class="hero-frame-wrap">
+        <svg class="hero-frame-svg" viewBox="0 0 360 520" xmlns="http://www.w3.org/2000/svg">
+          <path d="
+            M 180 18
+            C 260 18, 298 92, 300 158
+            C 340 198, 344 260, 344 260
+            C 344 260, 340 322, 300 362
+            C 298 428, 260 502, 180 502
+            C 100 502, 62 428, 60 362
+            C 20 322, 16 260, 16 260
+            C 16 260, 20 198, 60 158
+            C 62 92, 100 18, 180 18 Z"
+            fill="rgba(242, 246, 250, 0.78)"
+            stroke="#d8bfa0"
+            stroke-width="5"/>
+        </svg>
+
+        <div class="hero-frame-content">
+          <p class="font-serif hero-sub">The Wedding of</p>
+          <h2 class="font-script hero-names" id="c_hero_names">Ronanda<br>&amp; Niken</h2>
+          <p class="font-serif hero-date" id="c_tanggal_teks">08 . 01 . 2027</p>
+          <a href="#sec_countdown" class="btn-save-date">Save The Date</a>
+        </div>
+      </div>
+
+      <!-- Lapisan 4: Ornamen sudut atas & bawah (PNG yang sudah dibuat) -->
+      <img src="ornamen-atas-kiri.png" alt="" class="orn orn-tl anim-sway-left">
+      <img src="ornamen-atas-kanan.png" alt="" class="orn orn-tr anim-sway-right">
+      <img src="ornamen-bawah-kiri.png" alt="" class="orn orn-bl anim-float-left">
+      <img src="ornamen-bawah-kanan.png" alt="" class="orn orn-br anim-float-right">
+      <img src="ornamen-tengah-bawah.png" alt="" class="orn orn-bc anim-fade-up-slow">
+    </section>
+
+
+    <!-- 4. AYAT / QUOTE -->
+    <section class="bg-cream" id="sec_ayat">
+      <div class="photo-rounded"><img id="c_foto_ayat" src="" alt="Foto Pasangan"></div>
+      <p class="font-serif ayat-text" id="c_ayat_teks"></p>
+      <p class="ayat-sumber" id="c_ayat_sumber"></p>
+    </section>
+
+    <!-- 5. BRIDE & GROOM -->
+    <section class="bg-soft" id="sec_mempelai">
+      <div class="event-card card-white">
+        <h2 class="font-script section-title">Bride &amp; Groom</h2>
+        <p class="section-desc">
+          Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami.
+        </p>
+
+        <div class="photo-oval"><img id="c_foto_pria" src="" alt="Mempelai Pria"></div>
+        <h3 class="font-serif couple-name" id="c_nama_pria"></h3>
+        <p class="couple-parents" id="c_ortu_pria"></p>
+        <a id="c_ig_pria" href="#" target="_blank" class="ig-pill">
+          <svg viewBox="0 0 24 24" class="ig-icon" aria-hidden="true">
+            <path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8A6.2 6.2 0 1 0 18.2 12 6.2 6.2 0 0 0 12 5.8zm0 10.2A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.4-11.8a1.4 1.4 0 1 0 1.4 1.4 1.4 1.4 0 0 0-1.4-1.4z"/>
+          </svg>
+          <span id="c_ig_pria_user">@ronanda</span>
+        </a>
+
+
+        <p class="font-script couple-and">&</p>
+
+        <div class="photo-oval"><img id="c_foto_wanita" src="" alt="Mempelai Wanita"></div>
+        <h3 class="font-serif couple-name" id="c_nama_wanita"></h3>
+        <p class="couple-parents" id="c_ortu_wanita"></p>
+        <a id="c_ig_wanita" href="#" target="_blank" class="ig-pill">
+          <svg viewBox="0 0 24 24" class="ig-icon" aria-hidden="true">
+            <path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8A6.2 6.2 0 1 0 18.2 12 6.2 6.2 0 0 0 12 5.8zm0 10.2A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.4-11.8a1.4 1.4 0 1 0 1.4 1.4 1.4 1.4 0 0 0-1.4-1.4z"/>
+          </svg>
+          <span id="c_ig_wanita_user">@niken</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 6. SAVE THE DATE & COUNTDOWN -->
+    <section class="bg-blue no-top-pad" id="sec_countdown">
+      <img id="c_foto_countdown" src="" alt="Save The Date" class="countdown-photo">
+      <h2 class="font-script title-white">Save The Date</h2>
+      <div class="countdown">
+        <div class="cd-box"><span id="days">00</span><small>Hari</small></div>
+        <div class="cd-box"><span id="hours">00</span><small>Jam</small></div>
+        <div class="cd-box"><span id="minutes">00</span><small>Menit</small></div>
+        <div class="cd-box"><span id="seconds">00</span><small>Detik</small></div>
+      </div>
+      <p class="countdown-desc">
+        Dan kami bersyukur, dipertemukan Allah di waktu terbaik. Kini kami menanti hari istimewa kami.
+      </p>
+    </section>
+
+    <!-- 7. RUNDOWN ACARA DINAMIS -->
+    <section class="bg-blue tight-top" id="sec_rundown">
+      <div id="rundown_container"></div>
+    </section>
+
+    <!-- 8. LOVE STORY -->
+    <section class="bg-soft" id="sec_story">
+      <h2 class="font-script section-title">Love Story</h2>
+      <img src="ornamen-pita-divider.png" alt="" class="orn-divider">
+      <div class="photo-rounded"><img id="c_foto_story" src="" alt="Love Story"></div>
+      <div id="story_container" class="story-wrap"></div>
+    </section>
+
+    <!-- 9. GALERI FOTO -->
+    <section class="bg-cream" id="sec_galeri">
+      <h2 class="font-script section-title">Galeri Foto</h2>
+      <img src="ornamen-pita-divider.png" alt="" class="orn-divider">
+      <div id="galeri_container"></div>
+    </section>
+
+    <!-- 10. LIVE STREAMING -->
+    <section class="bg-soft" id="sec_live">
+      <h2 class="font-script section-title">Live Streaming</h2>
+      <p class="section-desc">
+        Kami mengundang Bapak/Ibu/Saudara/i untuk menyaksikan pernikahan kami secara virtual melalui media sosial di bawah ini.
+      </p>
+      <p class="font-serif live-date" id="c_live_tanggal"></p>
+      <p class="live-jam" id="c_live_jam"></p>
+      <a id="c_live_url" href="#" target="_blank" class="btn-pill btn-gold btn-sm"></a>
+    </section>
+
+    <!-- 11. AMPLOP DIGITAL -->
+    <section class="bg-blue" id="sec_amplop">
+      <div class="event-card">
+        <h2 class="font-script section-title">Amplop Digital</h2>
+        <p class="section-desc">
+          Doa restu Anda merupakan karunia yang sangat berarti bagi kami, dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
+        </p>
+        <button class="btn-pill" id="btnToggleRek">Klik Disini</button>
+        <div id="rekeningBox" class="rek-box">
+          <p class="rek-bank" id="c_bank_nama"></p>
+          <p class="rek-num" id="c_bank_norek"></p>
+          <p class="rek-an" id="c_bank_an"></p>
+          <button class="btn-pill btn-gold btn-sm" id="btnCopyRek">Salin Nomor Rekening</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. RSVP & UCAPAN -->
+    <section class="bg-blue tight-top" id="sec_rsvp">
+      <div class="event-card">
+        <h2 class="font-script section-title">Ucapkan Sesuatu</h2>
+        <p class="rsvp-sub">Berikan Ucapan &amp; Doa Restu</p>
+        <form id="rsvpForm">
+          <input type="text" class="rsvp-input" id="rsvp_nama" placeholder="Nama Kamu" required>
+          <textarea class="rsvp-textarea" id="rsvp_ucapan" rows="3" placeholder="Berikan Ucapan & Do'a" required></textarea>
+          <p class="rsvp-label">Konfirmasi Kehadiran?</p>
+          <div class="hadir-group">
+            <button type="button" class="hadir-btn active-hadir" id="btnHadir" data-val="Hadir">✓ Hadir</button>
+            <button type="button" class="hadir-btn" id="btnTidak" data-val="Tidak Hadir">✕ Tidak Hadir</button>
+          </div>
+          <button type="submit" class="btn-pill full-w">Kirim</button>
+        </form>
+        <div id="wishList" class="wish-list"></div>
+      </div>
+    </section>
+
+    <!-- 13. PENUTUP -->
+    <section class="bg-soft no-bottom-pad">
+      <div class="arch-footer">
+        <img id="c_foto_penutup" src="" alt="Penutup">
+        <p class="footer-desc">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.
+        </p>
+        <p class="footer-kami">Kami yang berbahagia,</p>
+        <h2 class="font-script footer-names" id="c_footer_names">Ronanda &amp; Niken</h2>
+      </div>
+    </section>
+  </div>
+
+  <!-- PEMUTAR MUSIK LATAR -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+  <button id="btnMusic" class="music-fab" title="Putar / Jeda Musik" aria-label="Musik">
+    <span id="musicIcon">♪</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
