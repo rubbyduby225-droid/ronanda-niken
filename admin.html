@@ -141,50 +141,63 @@
     const STORAGE_KEY = 'undangan_ronanda_niken_v1';
 
     const DEFAULT_DATA = {
-      show_gunungan: true, show_ayat: true, show_countdown: true,
-      show_rundown: true, show_story: true, show_galeri: true,
-      show_live: true, show_amplop: true, show_rsvp: true,
-      judul_cover: 'THE WEDDING OF',
-      panggilan_pria: 'Ronanda',
-      panggilan_wanita: 'Niken',
-      tanggal_teks: '08 . 01 . 2027',
-      tanggal_countdown: '2027-01-08T08:00',
-      bg_cover: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
-      foto_ayat: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
-      foto_countdown: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
-      foto_penutup: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
-      foto_story: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
-      ayat_teks: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
-      ayat_sumber: '(Qs. Ar-Rum : 21)',
-      foto_pria: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80',
-      nama_pria: 'Ronanda Apriyandi, S.IP.',
-      ortu_pria: 'Putra Ke-2 dari Bapak Hendi\n& Ibu Heni Hendrawati',
-      ig_pria: 'https://instagram.com',
-      ig_pria_user: '@ronanda',
-      foto_wanita: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80',
-      nama_wanita: 'Niken Deliana Salsa',
-      ortu_wanita: 'Putri Ke-1 dari Bapak Ade Sudirman\n& Ibu Siti Nurhaetunah',
-      ig_wanita: 'https://instagram.com',
-      ig_wanita_user: '@niken',
-      rundown: [
-        { judul: 'Akad Nikah', tanggal: 'Jumat, 8 Januari 2027', jam: '08.00 - 10.00 WIB', tempat_label: 'KEDIAMAN MEMPELAI', alamat: 'Kp. Pasir Haur, RT/RW 002/001,\nDes. Malingping Utara, Kec. Malingping, Kab. Lebak - Banten', maps: 'https://maps.google.com' },
-        { judul: 'Resepsi', tanggal: 'Jumat, 8 Januari 2027', jam: '10.00 WIB - Selesai', tempat_label: 'KEDIAMAN MEMPELAI', alamat: 'Kp. Pasir Haur, RT/RW 002/001,\nDes. Malingping Utara, Kec. Malingping, Kab. Lebak - Banten', maps: 'https://maps.google.com' }
-      ],
-      stories: [
-        { judul: 'Awal Cerita', isi: 'Berawal dari pertemuan sederhana, kami saling mengenal dan berbagi cerita hingga tumbuh rasa nyaman.' },
-        { judul: 'Lamaran', isi: 'Dengan niat tulus dan restu keluarga, kami melangkah ke tahap yang lebih serius.' },
-        { judul: 'Pernikahan', isi: 'Kini kami menanti hari istimewa untuk dipersatukan dalam ikatan suci pernikahan.' }
-      ],
-      galeri_urls: '',
-      live_tanggal: 'Jumat, 8 Januari 2027',
-      live_jam: '08.00 WIB',
-      live_label: '@ronanda.niken',
-      live_url: 'https://instagram.com',
-      bank_nama: 'Bank BCA',
-      bank_norek: '1234567890',
-      bank_an: 'Ronanda Apriyandi',
-      musik_url: ''
-    };
+  show_gunungan: true,
+  show_ayat: true,
+  show_countdown: true,
+  show_rundown: true,
+  show_story: true,
+  show_galeri: true,
+  show_live: true,
+  show_amplop: true,
+  show_rsvp: true,
+
+  judul_cover: 'THE WEDDING OF',
+  panggilan_pria: 'Ronanda',
+  panggilan_wanita: 'Niken',
+  tanggal_teks: '08 . 01 . 2027',
+  tanggal_countdown: '2027-01-08T08:00',
+
+  bg_cover: 'cover.jpg',
+  foto_ayat: 'ayat.jpg',
+  foto_countdown: 'countdown.jpg',
+  foto_penutup: 'penutup.jpg',
+  foto_story: 'story.jpg',
+
+  ayat_teks: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
+  ayat_sumber: '(Qs. Ar-Rum : 21)',
+
+  foto_pria: 'pria.jpg',
+  nama_pria: 'Ronanda Apriyandi, S.IP.',
+  ortu_pria: 'Putra Ke-2 dari Bapak Hendi\n& Ibu Heni Hendrawati',
+  ig_pria: 'https://instagram.com',
+  ig_pria_user: '@ronanda',
+
+  foto_wanita: 'wanita.jpg',
+  nama_wanita: 'Niken Deliana Salsa',
+  ortu_wanita: 'Putri Ke-1 dari Bapak Ade Sudirman\n& Ibu Siti Nurhaetunah',
+  ig_wanita: 'https://instagram.com',
+  ig_wanita_user: '@niken',
+
+  rundown: [
+    { judul: 'Akad Nikah', tanggal: 'Jumat, 8 Januari 2027', jam: '08.00 - 10.00 WIB', tempat_label: 'KEDIAMAN MEMPELAI', alamat: 'Kp. Pasir Haur, RT/RW 002/001,\nDes. Malingping Utara, Kec. Malingping, Kab. Lebak - Banten', maps: 'https://maps.google.com' },
+    { judul: 'Resepsi', tanggal: 'Jumat, 8 Januari 2027', jam: '10.00 WIB - Selesai', tempat_label: 'KEDIAMAN MEMPELAI', alamat: 'Kp. Pasir Haur, RT/RW 002/001,\nDes. Malingping Utara, Kec. Malingping, Kab. Lebak - Banten', maps: 'https://maps.google.com' }
+  ],
+  stories: [
+    { judul: 'Awal Cerita', isi: 'Berawal dari pertemuan sederhana, kami saling mengenal dan berbagi cerita hingga tumbuh rasa nyaman.' },
+    { judul: 'Lamaran', isi: 'Dengan niat tulus dan restu keluarga, kami melangkah ke tahap yang lebih serius.' },
+    { judul: 'Pernikahan', isi: 'Kini kami menanti hari istimewa untuk dipersatukan dalam ikatan suci pernikahan.' }
+  ],
+  galeri_urls: 'galeri1.jpg\ngaleri2.jpg\ngaleri3.jpg\ngaleri4.jpg\ngaleri5.jpg\ngaleri6.jpg',
+  live_tanggal: 'Jumat, 8 Januari 2027',
+  live_jam: '08.00 WIB',
+  live_label: '@ronanda.niken',
+  live_url: 'https://instagram.com',
+  bank_nama: 'Bank BCA',
+  bank_norek: '1234567890',
+  bank_an: 'Ronanda Apriyandi',
+  musik_url: 'musik.mp3'
+};
+
 
     let appData = structuredClone(DEFAULT_DATA);
     let edRundown = [];
