@@ -47,7 +47,7 @@ const DEFAULT_DATA = {
     { judul: 'Lamaran', isi: 'Dengan niat tulus dan restu keluarga, kami melangkah ke tahap yang lebih serius.' },
     { judul: 'Pernikahan', isi: 'Kini kami menanti hari istimewa untuk dipersatukan dalam ikatan suci pernikahan.' }
   ],
-  galeri_urls: 'galeri1.jpg\ngaleri2.jpg\ngaleri3.jpg\ngaleri4.jpg\ngaleri5.jpg\ngaleri6.jpg',
+  galeri_urls: 'galeri1.jpg\ngaleri2.jpg\ngaleri3.jpg\ngaleri4.jpg\ngaleri5.jpg\ngaleri6.jpg\ngaleri7.jpg',
   live_tanggal: 'Jumat, 8 Januari 2027',
   live_jam: '08.00 WIB',
   live_label: '@ronanda.niken',
