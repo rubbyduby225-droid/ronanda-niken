@@ -341,7 +341,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       const cloudData = await loadInvitationFromCloud();
       if (cloudData) {
         console.log('Data cloud diterima:', cloudData);
-        appData = { ...DEFAULT_DATA, ...cloudData };
+        const cleanCloud = Object.fromEntries(
+          Object.entries(cloudData).filter(([_, v]) => v !== '' && v !== null && v !== undefined)
+        );
+        appData = { ...DEFAULT_DATA, ...cleanCloud };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
         renderInvitation();
         startCountdown();
