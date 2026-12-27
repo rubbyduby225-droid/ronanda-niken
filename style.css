@@ -605,10 +605,13 @@ section {
   transform-origin: bottom right;
 }
 
+/* Ornamen bawah tengah (terkunci presisi di tengah tanpa transform) */
 .orn-bc {
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-left: auto;
+  margin-right: auto;
   width: 42%;
   max-width: 185px;
   z-index: 2;
@@ -656,7 +659,7 @@ section {
 .anim-float-right { animation: floatSwayReverse 5.2s ease-in-out infinite; }
 .anim-sway-slow { animation: swayGunungan 6.5s ease-in-out infinite; }
 
-
+/* Animasi halus saat di-scroll */
 .reveal {
   opacity: 0;
   transform: translateY(34px);
@@ -706,47 +709,10 @@ section {
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-/* Pembatas tipis emas/bunga antar section */
-.orn-divider {
-  display: block;
-  width: 260px;             /* lebar pita */
-  max-width: 82%;           /* agar tidak terlalu lebar di HP kecil */
-  height: 44px;             /* potong ruang kosong atas & bawah gambar */
-  object-fit: cover;        /* fokus ke bagian tengah (bunga/emasnya) */
-  object-position: center;
-  margin: -4px auto 12px;   /* rapatkan ke judul atas & beri jarak pas ke foto */
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-/* Pembatas tipis emas/bunga antar section */
-.orn-divider {
-  display: block;
-  width: 260px;             /* lebar pita */
-  max-width: 82%;           /* agar tidak terlalu lebar di HP kecil */
-  height: 44px;             /* potong ruang kosong atas & bawah gambar */
-  object-fit: cover;        /* fokus ke bagian tengah (bunga/emasnya) */
-  object-position: center;
-  margin: -4px auto 12px;   /* rapatkan ke judul atas & beri jarak pas ke foto */
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
 
-/* 1. Kunci scroll sebelum tombol BUKA UNDANGAN ditekan */
+/* Kunci scroll sebelum tombol BUKA UNDANGAN ditekan */
 body.locked {
   overflow: hidden !important;
   height: 100vh !important;
   touch-action: none;
 }
-
-/* 2. Animasi halus saat di-scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
