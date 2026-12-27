@@ -171,18 +171,14 @@ function renderInvitation() {
   // 8. GALERI FOTO
   const galWrap = document.getElementById('galeri_container');
   if (galWrap) {
-    let urls = [];
-    if (Array.isArray(appData.galeri) && appData.galeri.length > 0) {
-      urls = appData.galeri;
-    } else if (typeof appData.galeri_urls === 'string' && appData.galeri_urls.trim() !== '') {
-      urls = appData.galeri_urls.split(/\n/).map((s) => s.trim()).filter(Boolean);
-    }
+    const urls = (appData.galeri_urls || '').split(/\n/).map((s) => s.trim()).filter(Boolean);
     galWrap.innerHTML = urls.map((src) => `
       <div class="photo-rounded" style="margin-bottom:12px;">
         <img src="${src}" alt="Galeri">
       </div>
     `).join('');
   }
+
 
 
   // 9. LIVE STREAMING
