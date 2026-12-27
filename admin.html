@@ -140,66 +140,8 @@
   <script>
     const STORAGE_KEY = 'undangan_ronanda_niken_v1';
 
-    const DEFAULT_DATA = {
-  show_gunungan: true,
-  show_ayat: true,
-  show_countdown: true,
-  show_rundown: true,
-  show_story: true,
-  show_galeri: true,
-  show_live: true,
-  show_amplop: true,
-  show_rsvp: true,
-
-  judul_cover: 'THE WEDDING OF',
-  panggilan_pria: 'Ronanda',
-  panggilan_wanita: 'Niken',
-  tanggal_teks: '08 . 01 . 2027',
-  tanggal_countdown: '2027-01-08T08:00',
-
-  bg_cover: 'cover.jpg',
-  foto_ayat: 'ayat.jpg',
-  foto_countdown: 'countdown.jpg',
-  foto_penutup: 'penutup.jpg',
-  foto_story: 'story.jpg',
-
-  ayat_teks: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
-  ayat_sumber: '(Qs. Ar-Rum : 21)',
-
-  foto_pria: 'pria.jpg',
-  nama_pria: 'Ronanda Apriyandi, S.IP.',
-  ortu_pria: 'Putra Ke-2 dari Bapak Hendi\n& Ibu Heni Hendrawati',
-  ig_pria: 'https://instagram.com',
-  ig_pria_user: '@ronanda',
-
-  foto_wanita: 'wanita.jpg',
-  nama_wanita: 'Niken Deliana Salsa',
-  ortu_wanita: 'Putri Ke-1 dari Bapak Ade Sudirman\n& Ibu Siti Nurhaetunah',
-  ig_wanita: 'https://instagram.com',
-  ig_wanita_user: '@niken',
-
-  rundown: [
-    { judul: 'Akad Nikah', tanggal: 'Jumat, 8 Januari 2027', jam: '08.00 - 10.00 WIB', tempat_label: 'KEDIAMAN MEMPELAI', alamat: 'Kp. Pasir Haur, RT/RW 002/001,\nDes. Malingping Utara, Kec. Malingping, Kab. Lebak - Banten', maps: 'https://maps.google.com' },
-    { judul: 'Resepsi', tanggal: 'Jumat, 8 Januari 2027', jam: '10.00 WIB - Selesai', tempat_label: 'KEDIAMAN MEMPELAI', alamat: 'Kp. Pasir Haur, RT/RW 002/001,\nDes. Malingping Utara, Kec. Malingping, Kab. Lebak - Banten', maps: 'https://maps.google.com' }
-  ],
-  stories: [
-    { judul: 'Awal Cerita', isi: 'Berawal dari pertemuan sederhana, kami saling mengenal dan berbagi cerita hingga tumbuh rasa nyaman.' },
-    { judul: 'Lamaran', isi: 'Dengan niat tulus dan restu keluarga, kami melangkah ke tahap yang lebih serius.' },
-    { judul: 'Pernikahan', isi: 'Kini kami menanti hari istimewa untuk dipersatukan dalam ikatan suci pernikahan.' }
-  ],
-  galeri_urls: 'galeri1.jpg\ngaleri2.jpg\ngaleri3.jpg\ngaleri4.jpg\ngaleri5.jpg\ngaleri6.jpg',
-  live_tanggal: 'Jumat, 8 Januari 2027',
-  live_jam: '08.00 WIB',
-  live_label: '@ronanda.niken',
-  live_url: 'https://instagram.com',
-  bank_nama: 'Bank BCA',
-  bank_norek: '1234567890',
-  bank_an: 'Ronanda Apriyandi',
-  musik_url: 'musik.mp3'
-};
-
-
-    let appData = structuredClone(DEFAULT_DATA);
+    // Data yang benar-benar ada di Supabase (TIDAK dicampur default saat menyimpan)
+    let cloudData = {};
     let edRundown = [];
     let edStories = [];
     let edGaleriList = [];
@@ -210,8 +152,27 @@
       if (el) el.textContent = text;
     };
 
+    // Fungsi inti: simpan HANYA bagian yang diubah ke Supabase
+    async function savePartialToCloud(partialPayload, label = 'Perubahan') {
+      try {
+        setStatus(`Menyimpan ${label}...`);
+        // Gabungkan data cloud lama dengan perubahan baru saja (tanpa DEFAULT_DATA)
+        const nextCloud = { ...cloudData, ...partialPayload };
+        await saveInvitationToCloud(nextCloud);
+        cloudData = nextCloud;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudData));
+        setStatus(`${label} berhasil disimpan ke Supabase!`);
+        alert(`${label} tersimpan!`);
+      } catch (err) {
+        console.error(err);
+        setStatus(`Gagal menyimpan ${label}: ` + err.message);
+        alert(`Gagal: ` + err.message);
+      }
+    }
+
     function renderEdRundown() {
       const box = document.getElementById('ed_rundown_list');
+      if (!box) return;
       box.innerHTML = '';
       edRundown.forEach((item, i) => {
         const div = document.createElement('div');
@@ -237,6 +198,7 @@
 
     function renderEdStories() {
       const box = document.getElementById('ed_story_list');
+      if (!box) return;
       box.innerHTML = '';
       edStories.forEach((item, i) => {
         const div = document.createElement('div');
@@ -258,6 +220,7 @@
 
     function renderEdGaleriPreview() {
       const box = document.getElementById('ed_galeri_preview');
+      if (!box) return;
       box.innerHTML = '';
       edGaleriList.forEach((src, i) => {
         const wrap = document.createElement('div');
@@ -267,17 +230,21 @@
           <button type="button" style="position:absolute;top:2px;right:2px;background:#dc2626;color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;cursor:pointer;">&times;</button>
         `;
         wrap.querySelector('button').addEventListener('click', () => {
-          edGaleriList.splice(i, 1); renderEdGaleriPreview();
+          const removed = edGaleriList.splice(i, 1)[0];
+          pendingGaleriFiles = pendingGaleriFiles.filter((item) => item.blobUrl !== removed);
+          renderEdGaleriPreview();
         });
         box.appendChild(wrap);
       });
     }
 
     function fillEditor() {
+      // Isi hanya dari cloudData (jika kosong di cloud, biarkan kosong/default visual)
       ['gunungan','ayat','countdown','rundown','story','galeri','live','amplop','rsvp'].forEach((k) => {
         const el = document.getElementById(`ed_show_${k}`);
-        if (el) el.checked = appData[`show_${k}`] !== false;
+        if (el) el.checked = cloudData[`show_${k}`] !== false;
       });
+
       [
         'judul_cover','panggilan_pria','panggilan_wanita','tanggal_teks','tanggal_countdown',
         'ayat_teks','ayat_sumber','nama_pria','ortu_pria','ig_pria','ig_pria_user',
@@ -286,62 +253,78 @@
         'bank_nama','bank_norek','bank_an'
       ].forEach((k) => {
         const el = document.getElementById(`ed_${k}`);
-        if (el) el.value = appData[k] || '';
+        if (el) el.value = cloudData[k] || '';
       });
 
-      edGaleriList = (appData.galeri_urls || '').split(/\n/).map((s) => s.trim()).filter(Boolean);
+      if (Array.isArray(cloudData.galeri) && cloudData.galeri.length > 0) {
+        edGaleriList = [...cloudData.galeri];
+      } else {
+        edGaleriList = (cloudData.galeri_urls || '').split(/\n/).map((s) => s.trim()).filter(Boolean);
+      }
+
       renderEdGaleriPreview();
-      edRundown = structuredClone(appData.rundown || []);
-      edStories = structuredClone(appData.stories || []);
+      edRundown = structuredClone(cloudData.rundown || []);
+      edStories = structuredClone(cloudData.stories || []);
       renderEdRundown();
       renderEdStories();
 
-      document.getElementById('ed_music_status').textContent =
-        appData.musik_url ? 'Musik cloud aktif.' : 'Belum ada musik diupload.';
+      const ms = document.getElementById('ed_music_status');
+      if (ms) ms.textContent = cloudData.musik_url ? 'Musik cloud aktif.' : 'Belum ada musik diupload.';
     }
 
-    document.getElementById('ed_galeri_files').addEventListener('change', (e) => {
-      pendingGaleriFiles.push(...Array.from(e.target.files || []));
-      for (const file of Array.from(e.target.files || [])) {
-        edGaleriList.push(URL.createObjectURL(file));
-      }
-      renderEdGaleriPreview();
-      e.target.value = '';
-    });
+    // --- Event Galeri (anti-duplikat) ---
+    const galInput = document.getElementById('ed_galeri_files');
+    if (galInput) {
+      galInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        for (const file of files) {
+          const blobUrl = URL.createObjectURL(file);
+          edGaleriList.push(blobUrl);
+          pendingGaleriFiles.push({ blobUrl, file });
+        }
+        renderEdGaleriPreview();
+        e.target.value = '';
+      });
+    }
 
-    document.getElementById('btnClearGaleri').addEventListener('click', () => {
+    document.getElementById('btnClearGaleri')?.addEventListener('click', () => {
       edGaleriList = [];
       pendingGaleriFiles = [];
       renderEdGaleriPreview();
     });
 
-    document.getElementById('btnAddAcara').addEventListener('click', () => {
+    document.getElementById('btnAddAcara')?.addEventListener('click', () => {
       edRundown.push({ judul: 'Acara Baru', tanggal: '', jam: '', tempat_label: '', alamat: '', maps: '' });
       renderEdRundown();
     });
 
-    document.getElementById('btnAddStory').addEventListener('click', () => {
+    document.getElementById('btnAddStory')?.addEventListener('click', () => {
       edStories.push({ judul: 'Babak Baru', isi: '' });
       renderEdStories();
     });
 
-    document.getElementById('btnRemoveMusic').addEventListener('click', () => {
-      appData.musik_url = '';
-      document.getElementById('ed_music_file').value = '';
-      document.getElementById('ed_music_status').textContent = 'Musik akan dihapus setelah klik Simpan.';
+    document.getElementById('btnRemoveMusic')?.addEventListener('click', async () => {
+      await savePartialToCloud({ musik_url: '' }, 'Hapus Musik');
+      const ms = document.getElementById('ed_music_status');
+      if (ms) ms.textContent = 'Musik dihapus.';
     });
 
-    document.getElementById('editorForm').addEventListener('submit', async (e) => {
+    // --- Tombol Simpan Utama (hanya simpan kolom yang DIISI & file yang DIPILIH) ---
+    document.getElementById('editorForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btnSubmit');
-      btn.disabled = true;
-      setStatus('Menyimpan & mengupload ke Supabase...');
+      if (btn) btn.disabled = true;
 
       try {
+        const partial = {};
+
+        // 1. Saklar ON/OFF
         ['gunungan','ayat','countdown','rundown','story','galeri','live','amplop','rsvp'].forEach((k) => {
           const el = document.getElementById(`ed_show_${k}`);
-          if (el) appData[`show_${k}`] = el.checked;
+          if (el) partial[`show_${k}`] = el.checked;
         });
+
+        // 2. Teks: HANYA simpan ke Supabase jika kolom tidak kosong
         [
           'judul_cover','panggilan_pria','panggilan_wanita','tanggal_teks','tanggal_countdown',
           'ayat_teks','ayat_sumber','nama_pria','ortu_pria','ig_pria','ig_pria_user',
@@ -350,77 +333,83 @@
           'bank_nama','bank_norek','bank_an'
         ].forEach((k) => {
           const el = document.getElementById(`ed_${k}`);
-          if (el) appData[k] = el.value;
+          if (el && el.value.trim() !== '') {
+            partial[k] = el.value.trim();
+          }
         });
 
-        // Upload foto-foto satuan ke Supabase Storage (termasuk foto_story)
+        // 3. Upload foto satuan HANYA jika ada file dipilih
         const photoKeys = ['bg_cover','foto_ayat','foto_countdown','foto_penutup','foto_pria','foto_wanita','foto_story'];
         for (const k of photoKeys) {
           const input = document.getElementById(`ed_${k}_file`);
           if (input && input.files && input.files[0]) {
             setStatus(`Mengupload ${k}...`);
-            appData[k] = await uploadAssetToCloud(input.files[0], k);
+            partial[k] = await uploadAssetToCloud(input.files[0], k);
             input.value = '';
           }
         }
 
-        // Upload musik jika dipilih
+        // 4. Upload musik HANYA jika ada file dipilih
         const musicInput = document.getElementById('ed_music_file');
         if (musicInput && musicInput.files && musicInput.files[0]) {
-          setStatus('Mengupload musik MP3...');
-          appData.musik_url = await uploadAssetToCloud(musicInput.files[0], 'musik');
+          setStatus('Mengupload musik...');
+          partial.musik_url = await uploadAssetToCloud(musicInput.files[0], 'musik');
           musicInput.value = '';
         }
 
-        // Upload foto galeri baru (buang blob URL lokal)
-        const existingUrls = edGaleriList.filter((u) => !u.startsWith('blob:'));
-        for (let i = 0; i < pendingGaleriFiles.length; i++) {
-          setStatus(`Mengupload galeri ${i + 1}/${pendingGaleriFiles.length}...`);
-          existingUrls.push(await uploadAssetToCloud(pendingGaleriFiles[i], `galeri-${i}`));
+        // 5. Upload HANYA foto galeri baru (yang masih blob)
+        if (pendingGaleriFiles.length > 0 || edGaleriList.length !== (cloudData.galeri_urls || '').split(/\n/).filter(Boolean).length) {
+          const existingUrls = edGaleriList.filter((u) => !u.startsWith('blob:'));
+          const toUpload = [...pendingGaleriFiles];
+          pendingGaleriFiles = [];
+
+          for (let i = 0; i < toUpload.length; i++) {
+            setStatus(`Mengupload galeri ${i + 1}/${toUpload.length}...`);
+            const url = await uploadAssetToCloud(toUpload[i].file, `galeri-${Date.now()}-${i}`);
+            existingUrls.push(url);
+          }
+
+          edGaleriList = existingUrls;
+          partial.galeri_urls = existingUrls.join('\n');
+          partial.galeri = existingUrls;
         }
-        pendingGaleriFiles = [];
-        edGaleriList = existingUrls;
-        appData.galeri_urls = existingUrls.join('\n');
 
-        appData.rundown = edRundown;
-        appData.stories = edStories;
+        // 6. Rundown & Story hanya disimpan jika tidak kosong
+        if (edRundown.length > 0) partial.rundown = edRundown;
+        if (edStories.length > 0) partial.stories = edStories;
 
-        await saveInvitationToCloud(appData);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        await savePartialToCloud(partial, 'Perubahan');
         renderEdGaleriPreview();
-        document.getElementById('ed_music_status').textContent =
-          appData.musik_url ? 'Musik cloud aktif.' : 'Belum ada musik diupload.';
-        setStatus('Tersimpan & langsung terpublish ke semua tamu!');
-        alert('Perubahan berhasil disimpan & langsung online!');
-      } catch (err) {
-        console.error(err);
-        setStatus('Gagal menyimpan: ' + err.message);
-        alert('Gagal: ' + err.message);
       } finally {
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
       }
     });
 
-    document.getElementById('btnResetDefault').addEventListener('click', () => {
-      if (!confirm('Reset semua pengaturan ke bawaan?')) return;
-      appData = structuredClone(DEFAULT_DATA);
+    // Reset: Kosongkan data Supabase agar kembali 100% ke default GitHub
+    document.getElementById('btnResetDefault')?.addEventListener('click', async () => {
+      if (!confirm('Hapus semua data override di Supabase dan kembali 100% ke default GitHub?')) return;
+      cloudData = {};
+      await saveInvitationToCloud({});
+      localStorage.removeItem(STORAGE_KEY);
       fillEditor();
+      setStatus('Supabase dikosongkan. Undangan kembali ke default GitHub.');
+      alert('Berhasil kembali ke default GitHub!');
     });
 
     window.addEventListener('DOMContentLoaded', async () => {
-      fillEditor();
       if (typeof loadInvitationFromCloud === 'function') {
         const cloud = await loadInvitationFromCloud();
-        if (cloud) {
-          appData = Object.assign({}, structuredClone(DEFAULT_DATA), cloud);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-          fillEditor();
-          setStatus('Terhubung ke Supabase Cloud.');
+        if (cloud && typeof cloud === 'object') {
+          cloudData = cloud;
+          setStatus('Terhubung ke Supabase Cloud (Mode Simpan Sebagian).');
         } else {
-          setStatus('Belum ada data di Supabase (menggunakan default).');
+          cloudData = {};
+          setStatus('Supabase kosong — undangan memakai default GitHub.');
         }
       }
+      fillEditor();
     });
   </script>
+
 </body>
 </html>
