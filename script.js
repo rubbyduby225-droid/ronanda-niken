@@ -47,7 +47,14 @@ const DEFAULT_DATA = {
     { judul: 'Lamaran', isi: 'Dengan niat tulus dan restu keluarga, kami melangkah ke tahap yang lebih serius.' },
     { judul: 'Pernikahan', isi: 'Kini kami menanti hari istimewa untuk dipersatukan dalam ikatan suci pernikahan.' }
   ],
-  galeri_urls: '',
+  galeri_urls: `galeri1.jpg
+galeri2.jpg
+galeri3.jpg
+galeri4.jpg
+galeri5.jpg
+galeri6.jpg`,
+                
+               ],
   live_tanggal: 'Jumat, 8 Januari 2027',
   live_jam: '08.00 WIB',
   live_label: '@ronanda.niken',
@@ -164,13 +171,19 @@ function renderInvitation() {
   // 8. GALERI FOTO
   const galWrap = document.getElementById('galeri_container');
   if (galWrap) {
-    const urls = (appData.galeri_urls || '').split(/\n/).map((s) => s.trim()).filter(Boolean);
+    let urls = [];
+    if (Array.isArray(appData.galeri) && appData.galeri.length > 0) {
+      urls = appData.galeri;
+    } else if (typeof appData.galeri_urls === 'string' && appData.galeri_urls.trim() !== '') {
+      urls = appData.galeri_urls.split(/\n/).map((s) => s.trim()).filter(Boolean);
+    }
     galWrap.innerHTML = urls.map((src) => `
       <div class="photo-rounded" style="margin-bottom:12px;">
         <img src="${src}" alt="Galeri">
       </div>
     `).join('');
   }
+
 
   // 9. LIVE STREAMING
   setText('c_live_tanggal', appData.live_tanggal);
