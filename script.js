@@ -330,13 +330,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderInvitation();
   startCountdown();
 
-  if (typeof loadInvitationFromCloud === 'function') {
-    const cloudData = await loadInvitationFromCloud();
-    if (cloudData) {
-      appData = { ...DEFAULT_DATA, ...cloudData };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      renderInvitation();
-      startCountdown();
+    if (typeof loadInvitationFromCloud === 'function') {
+    try {
+      console.log('Mencoba mengambil data dari Supabase...');
+      const cloudData = await loadInvitationFromCloud();
+      if (cloudData) {
+        console.log('Data cloud diterima:', cloudData);
+        appData = { ...DEFAULT_DATA, ...cloudData };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        renderInvitation();
+        startCountdown();
+        console.log('Tampilan berhasil diperbarui dengan data cloud.');
+      } else {
+        console.log('Data cloud kosong, menggunakan default.');
+      }
+    } catch (err) {
+      console.error('Gagal memuat data dari Supabase:', err);
     }
+  } else {
+    console.log('Fungsi loadInvitationFromCloud tidak ditemukan.');
   }
+
 });
