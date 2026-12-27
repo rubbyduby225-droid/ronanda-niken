@@ -81,7 +81,7 @@
       <label>Tanggal Teks (mis: 08 . 01 . 2027)</label><input type="text" id="ed_tanggal_teks">
       <label>Tanggal Countdown</label><input type="datetime-local" id="ed_tanggal_countdown">
       <label>Upload Foto Cover</label><input type="file" id="ed_bg_cover_file" accept="image/*">
-      <label>Upload Foto Ayat / Story</label><input type="file" id="ed_foto_ayat_file" accept="image/*">
+      <label>Upload Foto Ayat / Quote</label><input type="file" id="ed_foto_ayat_file" accept="image/*">
       <label>Upload Foto Save The Date</label><input type="file" id="ed_foto_countdown_file" accept="image/*">
       <label>Upload Foto Penutup</label><input type="file" id="ed_foto_penutup_file" accept="image/*">
 
@@ -103,7 +103,9 @@
       <label>Username IG Wanita (mis: @niken)</label><input type="text" id="ed_ig_wanita_user">
 
       <h4>6. Love Story</h4>
-      <div id="ed_story_list"></div>
+      <label>Upload Foto Love Story</label>
+      <input type="file" id="ed_foto_story_file" accept="image/*">
+      <div id="ed_story_list" style="margin-top:8px;"></div>
       <button type="button" class="btn-pill btn-gold btn-sm full-w" id="btnAddStory">+ Tambah Cerita</button>
 
       <h4>7. Galeri Foto (Bisa pilih banyak foto sekaligus)</h4>
@@ -151,6 +153,7 @@
       foto_ayat: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
       foto_countdown: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
       foto_penutup: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+      foto_story: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
       ayat_teks: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
       ayat_sumber: '(Qs. Ar-Rum : 21)',
       foto_pria: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80',
@@ -337,8 +340,8 @@
           if (el) appData[k] = el.value;
         });
 
-        // Upload foto-foto satuan ke Supabase Storage
-        const photoKeys = ['bg_cover','foto_ayat','foto_countdown','foto_penutup','foto_pria','foto_wanita'];
+        // Upload foto-foto satuan ke Supabase Storage (termasuk foto_story)
+        const photoKeys = ['bg_cover','foto_ayat','foto_countdown','foto_penutup','foto_pria','foto_wanita','foto_story'];
         for (const k of photoKeys) {
           const input = document.getElementById(`ed_${k}_file`);
           if (input && input.files && input.files[0]) {

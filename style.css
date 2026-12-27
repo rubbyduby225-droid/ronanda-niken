@@ -322,11 +322,37 @@ section {
 .story-item h4 { font-size: 1.7rem; color: var(--gold); margin-bottom: 4px; }
 .story-item p { font-size: 0.84rem; line-height: 1.65; color: var(--text); }
 
-/* GALERI */
-.gal-main { width: 100%; border-radius: 14px; overflow: hidden; margin-bottom: 10px; }
-.gal-main img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
-.gal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.gal-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; }
+/* Galeri: 1 foto landscape besar di atas, sisanya 2 kolom kecil di bawah */
+#galeri_container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+#galeri_container .photo-rounded {
+  margin: 0 !important;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Foto pertama dibuat penuh (1 baris landscape di atas) */
+#galeri_container .photo-rounded:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+/* Foto ke-2 dan seterusnya dibuat kotak kecil 2 kolom */
+#galeri_container .photo-rounded:not(:first-child) {
+  aspect-ratio: 1 / 1;
+}
+
+#galeri_container .photo-rounded img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
 /* LIVE */
 .live-date { font-size: 1.12rem; font-weight: 600; color: var(--blue-dark); }
@@ -704,3 +730,23 @@ section {
   mix-blend-mode: multiply;
   pointer-events: none;
 }
+
+/* 1. Kunci scroll sebelum tombol BUKA UNDANGAN ditekan */
+body.locked {
+  overflow: hidden !important;
+  height: 100vh !important;
+  touch-action: none;
+}
+
+/* 2. Animasi halus saat di-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+

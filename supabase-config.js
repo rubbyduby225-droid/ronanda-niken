@@ -44,4 +44,3 @@ async function uploadAssetToCloud(file, prefix = 'file') {
     .getPublicUrl(fileName);
   return data.publicUrl;
 }
-
